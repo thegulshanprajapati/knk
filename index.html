@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="wallpaper"></canvas>
+
+  <div id="upload-ui">
+    <input type="file" id="photo-upload" accept="image/*" hidden>
+    <label for="photo-upload" id="upload-btn" aria-label="Upload Photo" title="Upload Photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+    </label>
+  </div>
+
+  <div id="loading-overlay" aria-live="polite" aria-hidden="true">
+    <div class="loading-card">
+      <div class="loading-glyphs" id="loading-glyphs">@ # % * + ~ : .</div>
+      <div class="loading-title" id="loading-title">Generating Portrait</div>
+      <div class="loading-step" id="loading-step">Reading image...</div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loading-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="generate_portrait.js"></script>
+  <script src="portrait-data.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>
